@@ -34,7 +34,7 @@ body {
 header {
   background: linear-gradient(135deg, rgb(110, 42, 42) 5%, rgb(2, 3, 10) 70%, rgb(4, 27, 27) 100%);
   width: 250px;
-  padding: 10px 0;
+  padding: 14px 0;
   color: white;
   text-align: center;
   min-height: 100vh;
@@ -43,7 +43,9 @@ header {
   left: 0;
   transition: transform 0.4s ease-in-out;
   z-index: 1000;
-  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.7);
+  perspective: 900px;
+  transform-style: preserve-3d;
+  box-shadow: 8px 0 28px rgba(0, 0, 0, 0.85), inset -2px 0 0 rgba(0, 172, 237, 0.25);
 }
 
 header.closed {
@@ -97,18 +99,79 @@ header.closed {
   font-size: 20px;
 }
 
+header .navbar {
+  padding: 10px 14px;
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+
 header .navbar ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform-style: preserve-3d;
 }
 
 header .navbar ul li {
-  margin: 35px 0;
-  font-size: 18px;
-  transition: transform 0.3s ease;
-  padding: 5px 15px;
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.8px;
+  transform-style: preserve-3d;
+}
+
+header .navbar ul li a {
+  position: relative;
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(44, 48, 60, 0.92), rgba(20, 22, 30, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 5px 0 rgba(5, 7, 12, 0.95),
+    0 10px 18px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateZ(0) rotateY(0deg);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+header .navbar ul li a:hover {
+  color: cyan;
+  border-color: rgba(0, 255, 255, 0.55);
+  background: linear-gradient(180deg, rgba(56, 66, 84, 0.96), rgba(24, 32, 46, 0.98));
+  transform: translate3d(6px, -2px, 18px) rotateY(8deg);
+  box-shadow:
+    0 7px 0 rgba(4, 14, 22, 0.95),
+    0 14px 24px rgba(0, 172, 237, 0.35),
+    inset 0 1px 0 rgba(0, 255, 255, 0.35);
+}
+
+header .navbar ul li a:active {
+  transform: translate3d(3px, 3px, 6px) rotateY(4deg);
+  box-shadow:
+    0 2px 0 rgba(4, 14, 22, 0.95),
+    0 5px 10px rgba(0, 172, 237, 0.25),
+    inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+header .navbar ul li a.active {
+  background: linear-gradient(180deg, #00c4ff, #0077b6);
+  color: #ffffff;
+  border-color: rgba(180, 245, 255, 0.75);
+  transform: translate3d(8px, -1px, 22px) rotateY(10deg);
+  box-shadow:
+    0 6px 0 #004466,
+    0 14px 26px rgba(0, 172, 237, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .footer {
@@ -118,6 +181,7 @@ header .navbar ul li {
   font-size: 12px;
   text-align: center;
   border-top: 2px solid white;
+  transform: translateZ(10px);
 }
 
 main {
@@ -183,26 +247,6 @@ section img {
   margin-top: 15px;
   border-radius: 10px;
   display: block;
-}
-
-header .navbar ul li a {
-  color: white;
-  text-decoration: none;
-  display: block;
-  padding: 8px 10px;
-  border-radius: 5px;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-header .navbar ul li a:hover {
-  color: #00aced;
-  background-color: #555;
-}
-
-header .navbar ul li a.active {
-  background-color: #00aced;
-  color: white;
-  box-shadow: 0 5px 15px rgba(0, 172, 237, 0.4);
 }
 
 @media (max-width: 768px) {
