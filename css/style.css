@@ -2,17 +2,33 @@
 
 html {
   cursor: none;
+  scroll-behavior: smooth;
 }
+
 body {
   margin: 0;
   padding: 0;
   color: white;
   font-family: Arial, Helvetica, sans-serif;
   font-weight: bold;
+  overflow-x: hidden;
+  background-color: #050505;
+}
+
+.grid-horizon {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(0, 172, 237, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 172, 237, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 #inf {
   font-family: 'Arvo', serif;
+  min-height: 15px;
 }
 
 header {
@@ -27,6 +43,7 @@ header {
   left: 0;
   transition: transform 0.4s ease-in-out;
   z-index: 1000;
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.7);
 }
 
 header.closed {
@@ -35,13 +52,13 @@ header.closed {
 
 #menu-btn {
   position: fixed;
-  top: 0px;
-  left: 0px;
-  background: none;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.6);
   color: white;
-  border: none;
-  font-size: 28px;
-  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 24px;
+  padding: 5px 12px;
   cursor: pointer;
   z-index: 1100;
   transition: transform 0.3s ease-out;
@@ -51,13 +68,7 @@ header.closed {
 
 #menu-btn.active {
   transform: rotate(90deg);
-  left: 240px;
-  font-size: 500px;
-  background-color: #333;
-  z-index: 0;
-  height: 100%;
-  width: 100%;
-  opacity: 0;
+  left: 260px;
 }
 
 .logo {
@@ -73,10 +84,12 @@ header.closed {
   height: 120px;
   border-radius: 50%;
   border: 2px solid white;
+  object-fit: cover;
 }
 
 .name {
   border-bottom: 2px solid white;
+  padding: 0 10px;
 }
 
 #name {
@@ -92,10 +105,10 @@ header .navbar ul {
 }
 
 header .navbar ul li {
-  margin: 50px 0;
-  font-size: 20px;
-  transition: 0.3s;
-  padding: 5px 0;
+  margin: 35px 0;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+  padding: 5px 15px;
 }
 
 .footer {
@@ -114,6 +127,8 @@ main {
   background: linear-gradient(45deg, rgb(0, 0, 0), rgb(46, 43, 43));
   min-height: 100vh;
   transition: margin-left 0.4s ease-in-out, padding 0.4s ease-in-out;
+  position: relative;
+  z-index: 1;
 }
 
 main.expanded {
@@ -121,9 +136,30 @@ main.expanded {
 }
 
 section {
-  padding: 20px;
+  padding: 25px;
+  margin-bottom: 40px;
   background-color: #1c1c1c;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: box-shadow 0.3s ease, opacity 0.6s ease;
+}
+
+section.scroll-focus {
+  animation: pop3D 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pop3D {
+  0% {
+    transform: translateZ(-60px) rotateX(8deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateZ(25px) rotateX(-2deg);
+  }
+  100% {
+    transform: translateZ(0) rotateX(0deg);
+    opacity: 1;
+  }
 }
 
 section h2 {
@@ -146,13 +182,14 @@ section img {
   height: auto;
   margin-top: 15px;
   border-radius: 10px;
+  display: block;
 }
 
 header .navbar ul li a {
   color: white;
   text-decoration: none;
   display: block;
-  padding: 5px 10px;
+  padding: 8px 10px;
   border-radius: 5px;
   transition: background-color 0.3s, color 0.3s;
 }
@@ -165,9 +202,13 @@ header .navbar ul li a:hover {
 header .navbar ul li a.active {
   background-color: #00aced;
   color: white;
+  box-shadow: 0 5px 15px rgba(0, 172, 237, 0.4);
 }
 
 @media (max-width: 768px) {
+  html {
+    cursor: auto;
+  }
   #menu-btn {
     display: block;
   }
@@ -179,7 +220,7 @@ header .navbar ul li a.active {
   }
   main {
     margin-left: 0;
-    padding: 20px;
+    padding: 60px 20px 20px;
   }
   section {
     padding: 15px;
@@ -187,14 +228,13 @@ header .navbar ul li a.active {
   section h2 {
     font-size: 20px;
   }
-
   .cursor, .spark {
     display: none !important;
   }
 }
 
-.project1 {
-  margin-bottom: 20px;
+.project1, .project2 {
+  margin-bottom: 30px;
 }
 
 h3 {
@@ -207,20 +247,21 @@ main .github {
   text-decoration: none;
   font-weight: bold;
   justify-content: center;
+  align-items: center;
+  gap: 8px;
   width: 200px;
   border: 2px solid #00aced;
   display: flex;
-  height: 20px;
-  margin: 0;
+  height: 24px;
+  margin-top: 10px;
   padding: 5px;
   border-radius: 4px;
-  transition: 1s;
+  transition: 0.4s;
 }
 
 main .github:hover {
   background: cyan;
   color: black;
-  transition: 0.5s;
 }
 
 #contact {
@@ -267,13 +308,29 @@ main .github:hover {
 
 .cursor {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 18px;
   height: 18px;
   background: radial-gradient(circle, cyan 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
   mix-blend-mode: screen;
-  transform: translate(-50%, -50%);
-  z-index: 2000;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  z-index: 9999;
   box-shadow: 0 0 20px cyan, 0 0 40px rgba(0, 255, 255, 0.5);
+  transition: opacity 0.2s ease, width 0.15s ease, height 0.15s ease, border-radius 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cursor.clicking {
+  width: 12px;
+  height: 12px;
+}
+
+.cursor.selecting {
+  width: 4px;
+  height: 24px;
+  border-radius: 3px;
+  background: cyan;
+  box-shadow: 0 0 14px cyan, 0 0 28px rgba(0, 255, 255, 0.8);
 }
